@@ -67,7 +67,7 @@ See [`wiring-diagram.svg`](wiring-diagram.svg) for the schematic. A 2×6 Dupont 
 | 10 | Card **pin 11 DMX** | R1 330 Ω → LED1 **green** | GND |
 | 11 | Card **pin 12 STATUS** | R2 330 Ω → LED2 **amber** | GND |
 | 12 | XLR OUT pin 2 | R3 120 Ω + S2 TERM (optional) | XLR OUT pin 3 |
-| 13 | Card U.FL | U.FL → RP-SMA pigtail | Antenna on the front panel |
+| 13 | Card U.FL | U.FL → RP-SMA pigtail (ANT1) | RP-SMA bulkhead on the front panel → 2.4 GHz swivel antenna (ANT2) |
 
 ### Why these choices
 - **USB-C with a PD trigger inside.** Anyone can power a module from a phone or laptop brick and an ordinary cable; there's no special cable to lose.
@@ -129,6 +129,16 @@ Full drawing: [`layout.svg`](layout.svg). All values are parameters in `cad/lume
 | `rear` | Panel with labels 9–24 V DC / TERM / + / − |
 
 The panels slide into the grooves. That makes it cheap to try a different panel layout, or to reprint a panel for a different connector, without reprinting the tray.
+
+### Antenna
+The card has only a U.FL socket, and a plastic box is no reason to leave the antenna inside. Each module gets:
+- **ANT1:** a U.FL → RP-SMA bulkhead pigtail (~100 mm, 1.13 mm coax) to the front panel at (69, 34).
+- **ANT2:** a **2.4 GHz omni dipole with a swivel joint**, RP-SMA male, about 2 dBi and about 108 mm long.
+
+How to use it:
+- **Stand it vertical.** Dipoles are weakest straight along their axis, so vertical gives the best all-round coverage. In the manual's field test, line of sight reached about 400 m.
+- **In a 1U rack** a vertical antenna stands about 10 cm above the frame. Leave the unit above free (a blank or vent panel), or mount the frame at the top of the rack. Swivelling the antenna forward works, but then it is weakest exactly towards the front.
+- **TX and RX modules use the same antenna.** If a module is used inside a metal fixture or case, use a short RP-SMA extension cable or a panel antenna instead.
 
 ## 4. Cassette frame (`cad/lumenstack_frame.scad`)
 - **19" 1U, 5 slots at 82 mm pitch.** The module is 80 mm wide, with 1.5 mm guide ridges between slots. The frame is 43.6 mm high, under the 44.45 mm of 1U.
@@ -211,3 +221,4 @@ The panels slide into the grooves. That makes it cheap to try a different panel 
 - **PD trigger board:** measure your board and set `pd_board` and `pd_rx_h`, the height of the receptacle centre above the board's underside. The pedestal height comes from these.
 - **Lock screws:** check your locking cable's screw pitch. The USB-IF dual-screw spec is 15 mm (`usbc_screw_sp`), but some industrial cables use other pitches, for example 18.5 mm.
 - **Antenna position:** if the modules sit in a metal rack, the front-mounted antenna is what gives you range. Do not move it to the rear.
+- **Antenna type:** buy an antenna type that LumenRadio lists as approved for the TiMoTwo (see docs.lumenrad.io/timotwo). Otherwise the module's radio certification no longer covers your build. Also check that the plug really is **RP-SMA**: plain SMA looks the same but does not mate.

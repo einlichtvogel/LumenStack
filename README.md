@@ -7,7 +7,7 @@ Every module is a small 1U-height cassette, 80 × 42 × 110 mm, with:
 - one Lumen Card. Each module can be set to **TX or RX** in the LumenRadio Toolbox app or with the LINK button.
 - **DMX IN** (3-pin XLR male) and **DMX OUT/THRU** (3-pin XLR female), wired in parallel.
 - a **LINK** button, a **STATUS** LED (amber) and a **DMX** LED (green) on the front panel.
-- an external 2.4 GHz antenna (RP-SMA) on the front panel.
+- an external **2.4 GHz swivel antenna** (RP-SMA, ~2 dBi), fed from the card's U.FL socket through a pigtail to the front panel.
 - **USB-C power** with a built-in 9 V USB-PD trigger. It runs from any USB-C PD brick of 18 W or more, with an ordinary cable or a **screw-lock USB-C cable** (2 × M2, 15 mm).
 - optional 120 Ω **TERM** switch on the rear.
 
@@ -71,6 +71,12 @@ Use the modules **standalone**, or slide up to five into a **19" 1U cassette fra
 | DMX LED on | Valid DMX present |
 
 The full LED table is in [`docs/module-design.md`](docs/module-design.md) §6.
+
+## Antenna notes
+
+- Stand the antenna vertical for the best all-round range.
+- In a rack, the antennas stand about 10 cm above the frame. Leave the unit above free, or mount the frame at the top.
+- Use an antenna type that LumenRadio approves for the TiMoTwo, and check the plug is **RP-SMA** (not plain SMA).
 
 ## Power notes
 

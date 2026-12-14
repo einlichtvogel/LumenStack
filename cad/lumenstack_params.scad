@@ -32,6 +32,8 @@ xlr_flange   = [26, 31];    // used for drawings / keep-out only
 
 ant_c      = [69, 34];      // RP-SMA bulkhead
 ant_d      = 6.6;
+ant_len    = 108;           // 2.4 GHz swivel dipole (reference only)
+ant_dia    = 10;
 led_sta_c  = [64, 24];      // 3 mm LED + panel clip
 led_dmx_c  = [74, 24];
 led_d      = 4.0;           // clip hole for 3 mm LED (check clip)

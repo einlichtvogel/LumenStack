@@ -15,7 +15,8 @@ module,D3,TVS diode unidirectional 24 V,SMAJ24A / P6KE27A,1,,limits input to 24 
 module,F1,PTC resettable fuse 500 mA hold,e.g. MF-R050,1,,
 module,LED1,LED 3 mm green + panel clip,,1,,DMX
 module,LED2,LED 3 mm amber/yellow + panel clip,,1,,STATUS (not blue: Vf too high for 3.3 V output)
-module,ANT,U.FL to RP-SMA bulkhead pigtail ~100 mm + 2.4 GHz antenna,,1,,plug in U.FL before mounting the card
+module,ANT1,U.FL to RP-SMA female bulkhead pigtail ~100 mm,1.13 mm coax,1,,plug in U.FL before mounting the card; max. 6.6 mm panel hole
+module,ANT2,2.4 GHz antenna RP-SMA male swivel (articulated) ~2 dBi,omni dipole ~108 mm (2.4-2.5 GHz),1,,use an antenna type approved for TiMoTwo (LumenRadio docs) to keep the radio certification; plug must match RP-SMA
 module,X1,2x6 Dupont female housing + 12 crimp contacts,2.54 mm,1,,makes the card removable (only 7 contacts needed)
 module,PB1,Perfboard 30 x 20 mm,,1,,power section
 module,P1 P2,Rear contact pads,M3x6 brass screw + nut + ring lug,2,,frame pogo pins press on the heads

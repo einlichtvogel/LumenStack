@@ -197,6 +197,15 @@ module xlr_ghost(c) {
             cylinder(d = 22, h = 20);
 }
 
+module antenna_ghost() {
+    // swivel dipole standing vertical on the front RP-SMA (not printed)
+    color("#1b1b1b", 0.8)
+        translate([ant_c[0], front_panel_y, ant_c[1]]) {
+            rotate([90, 0, 0]) cylinder(d = ant_dia - 1, h = 6);   // swivel joint
+            translate([0, -3, 0]) cylinder(d = ant_dia, h = ant_len - 10);
+        }
+}
+
 if (part == "tray")  tray();
 if (part == "lid")   lid();
 if (part == "front") front_panel();
@@ -209,4 +218,5 @@ if (part == "assembly") {
     card_ghost();
     xlr_ghost(xlr_in_c);
     xlr_ghost(xlr_out_c);
+    antenna_ghost();
 }
