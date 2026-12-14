@@ -54,8 +54,7 @@ usbc_boss_h   = 0;             // … off: M2 x 3 inserts fit the 3 mm panel, an
                                // bosses would hit the 10.5 mm wide PD board
 pd_board      = [10.5, 22];    // trigger board width × length (measure yours)
 pd_rx_h       = 3.2;           // receptacle centre above board underside
-term_c     = [50, 26];      // mini toggle (SPST) for 120 Ω termination
-term_d     = 6.2;
+// no termination switch: terminate the last device with a 120 Ω XLR plug
 pad_pos_c  = [30, 8];       // rear brass contact (+)
 pad_neg_c  = [50, 8];       // rear brass contact (−)
 pad_d      = 3.2;           // M3 brass screw / rivet as contact pad

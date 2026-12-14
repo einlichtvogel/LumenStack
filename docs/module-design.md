@@ -66,7 +66,6 @@ See [`wiring-diagram.svg`](wiring-diagram.svg) for the schematic. A 2×6 Dupont 
 | 9 | Card **pin 2 LINK** | S1 (N.O.), with C1 100 nF in parallel | GND |
 | 10 | Card **pin 11 DMX** | R1 330 Ω → LED1 **green** | GND |
 | 11 | Card **pin 12 STATUS** | R2 330 Ω → LED2 **amber** | GND |
-| 12 | XLR OUT pin 2 | R3 120 Ω + S2 TERM (optional) | XLR OUT pin 3 |
 | 13 | Card U.FL | U.FL → RP-SMA pigtail (ANT1) | RP-SMA bulkhead on the front panel → 2.4 GHz swivel antenna (ANT2) |
 
 ### Why these choices
@@ -80,7 +79,7 @@ See [`wiring-diagram.svg`](wiring-diagram.svg) for the schematic. A 2×6 Dupont 
 - **IN and OUT are in parallel.**
   - In **TX** mode, the console plugs into IN and OUT is a thru to local fixtures.
   - In **RX** mode, the card *drives* the bus, so both XLRs are outputs. **Never connect a console to a module in RX mode.**
-  - There is no built-in termination. Use S2 TERM (or a terminator plug) only at the last device of a line.
+  - **No termination inside the module.** IN and OUT are in parallel, so a built-in resistor would also load the line whenever the module is not at the end. Terminate only the last device of each DMX line with a 120 Ω terminator plug (XLR male, 120 Ω between pin 2 and 3) in its OUT.
 - **TVS SMAJ24A.** It protects against hot-plug spikes but limits the input to 24 V. That is fine for a 9 V supply. If you want to run on up to 36 V, use an SMAJ33A.
 
 ## 3. Physical layout
@@ -102,7 +101,6 @@ Full drawing: [`layout.svg`](layout.svg). All values are parameters in `cad/lume
 |---|---|---|
 | USB-C receptacle (PD board behind) | 20, 24 | 9.4 × 3.8 rounded slot |
 | M2 lock-screw inserts | 12.5, 24 / 27.5, 24 | Ø3.2 for M2 × 3 heat-set inserts |
-| TERM toggle | 50, 26 | Ø6.2 |
 | Contact pad + / − | 30, 8 / 50, 8 | Ø3.2, M3 brass screw |
 
 **Inside (top view):**
@@ -113,7 +111,7 @@ Full drawing: [`layout.svg`](layout.svg). All values are parameters in `cad/lume
   - The header pins therefore point **up**, and the Dupont housing plus the wire bend clear the lid.
   - The U.FL also faces down: plug in the pigtail before screwing the card down.
 - A 30 × 20 mm perfboard with D1, D2, F1, D3 and C2 sits beside the card on printed rails.
-- At the rear: the PD trigger board on a printed pedestal, with its receptacle pushed into the panel slot and its face flush with the outside. Next to it are the TERM switch and contact pads. Fix the board with hot glue once the panel is in place.
+- At the rear: the PD trigger board on a printed pedestal, with its receptacle pushed into the panel slot and its face flush with the outside. Below it are the contact pads. Fix the board with hot glue once the panel is in place.
 - The lid is held by 4 × M3 heat-set inserts in bosses at y = 40 and y = 98 mm, clear of the XLR bodies.
 
 **Underside:**
@@ -126,7 +124,7 @@ Full drawing: [`layout.svg`](layout.svg). All values are parameters in `cad/lume
 | `tray` | Floor, side walls, panel grooves, standoffs, bosses, perfboard rails, latch notch |
 | `lid` | Countersunk screws, vent slots above the card |
 | `front` | Panel with debossed labels IN / OUT / STA / DMX / LINK |
-| `rear` | Panel with labels 9–24 V DC / TERM / + / − |
+| `rear` | Panel with labels USB-C PD / + / − |
 
 The panels slide into the grooves. That makes it cheap to try a different panel layout, or to reprint a panel for a different connector, without reprinting the tray.
 
@@ -155,14 +153,14 @@ How to use it:
   5. The pins press on the module's brass pads, with about 1.5 mm of travel.
 - **Budget:** about 5 × 1.5 W = 7.5 W, so any 18 W+ PD brick is enough.
 - **Retention:** a printed tongue in the base snaps into the module's floor notch. Press the tab at the front edge down to pull the module out.
-- **Rear-wall windows:** each slot has a window, so the module's own USB-C input and TERM switch stay reachable while it sits in the frame.
+- **Rear-wall windows:** each slot has a window, so the module's own USB-C input stays reachable while it sits in the frame.
 
 ## 5. Assembly (module)
 1. Print the tray, lid, front and rear panels. Press the M3 heat-set inserts into the bosses, and the two M2 inserts into the rear panel from the outside.
-2. Fit the XLRs, RP-SMA bulkhead, LED clips and LINK button to the front panel. Fit the TERM switch and brass pad screws (with ring lugs inside) to the rear panel.
+2. Fit the XLRs, RP-SMA bulkhead, LED clips and LINK button to the front panel. Fit the brass pad screws (with ring lugs inside) to the rear panel.
 3. Set the PD trigger board to 9 V (solder bridge or resistor, see its datasheet) and solder short leads to its VOUT+/−. Build the perfboard: D1, D2, F1, D3, C2. Leave fly-leads for VIN/GND to the header and leads to U2 and the pads.
 4. Crimp the Dupont contacts for header pins 2, 4, 6, 8, 10, 11 and 12. Twist the DMX+ and DMX− wires together. GND (pin 6) is a short pigtail to the star point: XLR pin 1s, perfboard GND, LED cathodes, S1, C1.
-5. Solder R1/R2 inline at the LEDs (heat-shrink). Solder C1 across S1, and R3 on S2's lug.
+5. Solder R1/R2 inline at the LEDs (heat-shrink). Solder C1 across S1.
 6. **Test before the card goes in** (see §7).
 7. Plug the U.FL pigtail into the card. Mount the card inverted on its standoffs, and plug in the Dupont housing.
 8. Slide in the panels, close the lid, and stick on the feet if the module will be standalone.

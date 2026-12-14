@@ -9,7 +9,7 @@ Every module is a small 1U-height cassette, 80 × 42 × 110 mm, with:
 - a **LINK** button, a **STATUS** LED (amber) and a **DMX** LED (green) on the front panel.
 - an external **2.4 GHz swivel antenna** (RP-SMA, ~2 dBi), fed from the card's U.FL socket through a pigtail to the front panel.
 - **USB-C power** with a built-in 9 V USB-PD trigger. It runs from any USB-C PD brick of 18 W or more, with an ordinary cable or a **screw-lock USB-C cable** (2 × M2, 15 mm).
-- optional 120 Ω **TERM** switch on the rear.
+- **no built-in termination**: terminate the last device of each DMX line with a 120 Ω terminator plug in OUT.
 
 Use the modules **standalone**, or slide up to five into a **19" 1U cassette frame** (or a 2–3 slot desk frame). In the frame, spring-loaded pogo pins power every module from a single USB-C input.
 

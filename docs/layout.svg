@@ -71,13 +71,10 @@
       <rect class="ins" x="56.4" y="17.0" width="7.2" height="2.0" rx="1"/>
       <circle class="brass" cx="52.5" cy="18" r="1.6"/><circle class="hole" cx="52.5" cy="18" r="0.9"/>
       <circle class="brass" cx="67.5" cy="18" r="1.6"/><circle class="hole" cx="67.5" cy="18" r="0.9"/>
-      <!-- TERM toggle (module x 50 → 30) -->
-      <circle class="silver" cx="30" cy="16" r="4"/><rect class="silver" x="29" y="11" width="2" height="5" rx="1" style="fill:#d0d0d0"/>
       <!-- rear contact pads -->
       <circle class="brass" cx="50" cy="34" r="2.8"/>
       <circle class="brass" cx="30" cy="34" r="2.8"/>
       <text class="lbls" x="60" y="11.7">USB-C PD</text>
-      <text class="lbls" x="30" y="9.7">TERM</text>
       <text class="lbl" x="56" y="35.2">+</text>
       <text class="lbl" x="36" y="35.2">−</text>
     </g>
@@ -111,7 +108,6 @@
       <rect class="part" x="13.75" y="84.5" width="12.5" height="20.5" style="fill:#d8d8d8"/>
       <rect x="14.75" y="84.5" width="10.5" height="21" fill="#2c3e91" stroke="#111" stroke-width="0.8"/>
       <rect class="silver" x="15.5" y="98" width="9" height="7.5"/>
-      <rect class="ghost" x="46" y="94" width="8" height="11.5"/>
       <rect class="brass" x="28.4" y="101" width="3.2" height="4.5"/><rect class="brass" x="48.4" y="101" width="3.2" height="4.5"/>
     </g>
 
@@ -146,7 +142,7 @@
   <!-- ================= REAR ================= -->
   <text x="480" y="96" class="t h">REAR (seen from behind)</text>
   <use xlink:href="#rear" transform="translate(480,110) scale(4)"/>
-  <text x="480" y="300" class="ts">▭ USB-C PD 9 V + 2 × M2 lock inserts · TERM = 120 Ω</text>
+  <text x="480" y="300" class="ts">▭ USB-C PD 9 V + 2 × M2 lock inserts (15 mm)</text>
   <text x="480" y="315" class="ts">● brass pads +/− (M3 screws): frame pogo pins press on them</text>
 
   <!-- side legend for front -->
@@ -155,12 +151,12 @@
     <text x="840" y="142">XLR IN male NC3MD-L-1 ·· Ø24 cut-out @ (16, 21)</text>
     <text x="840" y="158">XLR OUT female NC3FD-L-1 · Ø24 @ (45, 21)</text>
     <text x="840" y="174">   M3 screws on the diagonal, 19 × 24 mm</text>
-    <text x="840" y="190">Antenna RP-SMA bulkhead ·· Ø6.6 @ (69, 34) + 2 dBi swivel antenna</text>
+    <text x="840" y="190">Antenna RP-SMA (swivel) ·· Ø6.6 @ (69, 34)</text>
     <text x="840" y="206">STA LED amber 3 mm ······· Ø4 clip @ (64, 24)</text>
     <text x="840" y="222">DMX LED green 3 mm ········ Ø4 clip @ (74, 24)</text>
     <text x="840" y="238">LINK button 7 mm N.O. ······ Ø7.2 @ (69, 10)</text>
     <text x="840" y="262" class="t h" font-size="13">Rear panel</text>
-    <text x="840" y="284">USB-C 9.4×3.8 + 2× M2 @15 mm (20, 24) · TERM (50, 26)</text>
+    <text x="840" y="284">USB-C 9.4×3.8 + 2× M2 @ 15 mm, centre (20, 24)</text>
     <text x="840" y="300">Pads + @ (30, 8) · − @ (50, 8), M3 brass</text>
     <text x="840" y="316">(module coords, i.e. as seen from the FRONT)</text>
   </g>
@@ -195,9 +191,8 @@
     <circle class="callout" cx="220" cy="588" r="9"/><text class="cn" x="220" y="592">5</text>
     <circle class="callout" cx="342" cy="650" r="9"/><text class="cn" x="342" y="654">6</text>
     <circle class="callout" cx="140" cy="776" r="9"/><text class="cn" x="140" y="780">7</text>
-    <circle class="callout" cx="300" cy="752" r="9"/><text class="cn" x="300" y="756">8</text>
-    <circle class="callout" cx="252" cy="790" r="9"/><text class="cn" x="252" y="794">9</text>
-    <circle class="callout" cx="370" cy="526" r="9"/><text class="cn" x="370" y="530">10</text>
+    <circle class="callout" cx="252" cy="790" r="9"/><text class="cn" x="252" y="794">8</text>
+    <circle class="callout" cx="370" cy="526" r="9"/><text class="cn" x="370" y="530">9</text>
   </g>
   <g class="ts" font-size="12">
     <text x="440" y="372" class="t h" font-size="13">Inside the module</text>
@@ -210,9 +205,9 @@
     <text x="440" y="508">    so plug in the pigtail before mounting (purple)</text>
     <text x="440" y="528">6  Perfboard 30 × 20 mm on rails: D1, D2, F1, D3, C2 (power section)</text>
     <text x="440" y="548">7  USB-C PD trigger board (9 V) on a printed pedestal, receptacle flush in the panel</text>
-    <text x="440" y="568">8  TERM toggle switch with R3 120 Ω soldered directly on its lugs</text>
-    <text x="440" y="588">9  Brass M3 screws as rear contact pads + ring lugs inside</text>
-    <text x="440" y="608">10 Lid bosses with M3 heat-set inserts (4×), clear of the XLR bodies</text>
+    <text x="440" y="568">8  Brass M3 screws as rear contact pads + ring lugs inside</text>
+    <text x="440" y="588">9  Lid bosses with M3 heat-set inserts (4×), clear of the XLR bodies</text>
+    <text x="440" y="608">No termination inside: use a 120 Ω terminator plug at the end of a line</text>
     <text x="440" y="640" class="t h" font-size="13">Heights</text>
     <text x="440" y="660">Floor 2.5 · inside height 37.5 · lid 2 · card at z = 10.5 (standoff 8 mm)</text>
     <text x="440" y="676">Dupont housing (14 mm) + wire bend stays below z ≈ 36 → clears the lid</text>
@@ -255,7 +250,7 @@
     <text x="20" y="1066">• Printed as 3 segments (2 + 1 + 2 slots, ≤ ~200 mm each), joined with dovetail keys + glue at the red lines. Frame depth ≈ 143 mm.</text>
     <text x="20" y="1084">• Behind each slot: pogo bar with 2 spring pins (+/−) → 500 mA PTC per slot → bus wire → ONE USB-C PD input (9 V trigger) in the rear wall, ≥ 18 W brick.</text>
     <text x="20" y="1102">• Modules slide in on guide ridges, a printed tongue in the frame base snaps into the module's floor notch. Press the tongue tab down to release.</text>
-    <text x="20" y="1120">• The rear-wall windows keep each module's own USB-C + TERM switch reachable. Desk frame = the same slot geometry, 2–3 slots, feet instead of ears.</text>
+    <text x="20" y="1120">• The rear-wall windows keep each module's own USB-C input reachable. Desk frame = the same slot geometry, 2–3 slots, feet instead of ears.</text>
     <text x="20" y="1138">• Antennas stand ~10 cm above the frame: keep the rack unit above free (blank panel) or mount the frame at the top of the rack.</text>
   </g>
 </svg>

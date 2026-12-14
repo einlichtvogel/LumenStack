@@ -32,9 +32,9 @@ module slot_features(i) {
     for (p = [pad_pos_c, pad_neg_c])
         translate([mx(i, p[0]), bar_y0 - 0.01, mz(p[1])])
             rotate([-90, 0, 0]) cylinder(d = pogo_d, h = pogo_bar_t + 0.02);
-    // rear wall window: reach the module's own USB-C input + TERM switch
+    // rear wall window: reach the module's own USB-C input (incl. lock screws)
     translate([mx(i, 6), rear_y0 - 0.01, mz(14)])
-        cube([52, rear_wall_t + 0.02, 24]);
+        cube([28, rear_wall_t + 0.02, 24]);
     // latch tongue: two slits, free at the front edge, hinged at y = 22
     for (x = [mx(i, notch_x[0]) - 1, mx(i, notch_x[1])])
         translate([x, -tab_front - 0.01, -0.01])

@@ -5,9 +5,7 @@ module,J3,XLR 3-pin female panel (DMX OUT/THRU),Neutrik NC3FD-L-1,1,,D-size; 2x 
 module,J1+U2,USB-C PD trigger board with receptacle,CH224K or IP2721 module ~10 x 22 mm set to 9 V,1,,receptacle pushed through rear panel slot; measure board (pd_board / pd_rx_h)
 module,HW5,M2 heat-set insert,M2 x 3 x 3.2,2,,USB-C screw-lock inserts at 15 mm pitch
 module,S1,Momentary push button N.O. 7 mm,e.g. PBS-110 / R13-507,1,,LINK
-module,S2,Mini toggle SPST 6 mm (optional),e.g. MTS-101,1,,TERM
 module,R1 R2,Resistor 330 Ohm 1/4 W,,2,,LED series resistors
-module,R3,Resistor 120 Ohm 1/4 W (optional),,1,,DMX termination via S2
 module,C1,Capacitor 100 nF ceramic,,1,,across S1 (per manual)
 module,C2,Electrolytic 10 uF / 50 V,,1,,at card VDD/GND
 module,D1 D2,Schottky diode 1 A 40 V,SS14 / 1N5819,2,,reverse polarity + diode-OR
@@ -35,3 +33,4 @@ frame,FH2,M2 heat-set insert,M2 x 3 x 3.2,,2,frame USB-C screw-lock inserts
 frame,FW1,Wire 0.5 mm2 red/black,,,~1 m,bus behind the pogo bar
 frame,FH1,M6 rack screws + cage nuts,,,4,19" mounting
 frame,FPRINT,Printed parts: 3 frame segments (or 1 desk frame),PETG,,1 set,cad/lumenstack_frame.scad; glue the dovetails
+accessory,TP1,DMX terminator plug 3-pin XLR male 120 Ohm,120 Ohm between pin 2 and 3 (e.g. Neutrik NC3MXX + resistor),,,one per DMX line; plug into OUT of the last device

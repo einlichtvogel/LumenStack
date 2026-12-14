@@ -170,7 +170,6 @@ module rear_panel_plate() {
         linear_extrude(panel_t) difference() {
             panel_blank();
             usbc_cutout(usbc_c);
-            translate(term_c) circle(d = term_d);
             translate(pad_pos_c) circle(d = pad_d);
             translate(pad_neg_c) circle(d = pad_d);
         }
@@ -178,7 +177,6 @@ module rear_panel_plate() {
         // mirrored in x so they read correctly when looking at the rear.
         translate([0, 0, panel_t - 0.59]) {
             rlabel("USB-C PD", [usbc_c[0], usbc_c[1] + 7], 2.6);
-            rlabel("TERM",     [term_c[0], term_c[1] + 7], 2.6);
             rlabel("+",        [pad_pos_c[0] - 6, pad_pos_c[1]], 3.5);
             rlabel("-",        [pad_neg_c[0] - 6, pad_neg_c[1]], 3.5);
         }
