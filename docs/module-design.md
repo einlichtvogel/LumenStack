@@ -5,13 +5,13 @@ A modular wireless-DMX (CRMX) transceiver system. Each module holds:
 - a 3-pin XLR **DMX IN** and a 3-pin XLR **DMX OUT/THRU**,
 - a **LINK** button,
 - **STATUS** and **DMX** LEDs,
-- a **locking 5.5/2.1 DC jack** powered from a USB-C brick.
+- a **USB-C power input** with a built-in 9 V PD trigger. A normal USB-C cable from any PD brick works; a screw-lock USB-C cable also locks.
 
 There is **one module design** (a 1U-height "cassette") with two ways to use it:
 
 | Use | How it gets power |
 |---|---|
-| **Standalone** | Its own locking DC jack, fed by a USB-C PD → 9 V cable |
+| **Standalone** | Its own USB-C input, straight from a USB-C PD brick |
 | **Cassette frame** (19" 1U rack, 5 slots, or a 2–3 slot desk frame) | Two brass pads on the module's rear touch spring-loaded pogo pins in the frame. One brick powers the whole frame. |
 
 The two inputs are diode-OR'd inside the module, so it is safe to connect both at once.
@@ -54,11 +54,12 @@ See [`wiring-diagram.svg`](wiring-diagram.svg) for the schematic. A 2×6 Dupont 
 
 | # | From | Via | To |
 |---|---|---|---|
-| 1 | J1 DC jack **tip (+)** | D1 SS14 (anode → cathode) | node VIN-raw |
+| 0 | J1 USB-C receptacle | U2 PD trigger board, set to **9 V** (it sits on the same small board) | U2 VOUT+ / VOUT− |
+| 1 | U2 **VOUT+** | D1 SS14 (anode → cathode) | node VIN-raw |
 | 2 | Rear pad **P1 (+)** | D2 SS14 (anode → cathode) | node VIN-raw |
 | 3 | VIN-raw | F1 PTC 500 mA | **VIN** → card **pin 4** |
 | 4 | VIN | D3 SMAJ24A (cathode at VIN) and C2 10 µF/50 V | GND |
-| 5 | J1 **sleeve**, rear pad **P2 (−)** | – | GND star = card **pin 6** |
+| 5 | U2 **VOUT−**, rear pad **P2 (−)** | – | GND star = card **pin 6** |
 | 6 | Card **pin 10 DMX+** | twisted pair | XLR IN **pin 3** and XLR OUT **pin 3** |
 | 7 | Card **pin 8 DMX−** | twisted pair | XLR IN **pin 2** and XLR OUT **pin 2** |
 | 8 | Card **pin 6 GND** | – | XLR IN **pin 1** and XLR OUT **pin 1** |
@@ -69,7 +70,10 @@ See [`wiring-diagram.svg`](wiring-diagram.svg) for the schematic. A 2×6 Dupont 
 | 13 | Card U.FL | U.FL → RP-SMA pigtail | Antenna on the front panel |
 
 ### Why these choices
-- **9 V supply.** Every USB-C PD brick of 18 W or more offers 9 V. That leaves ≈ 8.6 V at the card after the Schottky diode. Plain 5 V USB would fall below the card's 5 V minimum once the diode drop is taken off.
+- **USB-C with a PD trigger inside.** Anyone can power a module from a phone or laptop brick and an ordinary cable; there's no special cable to lose.
+  - The trigger board (CH224K or IP2721 type, ~10 × 22 mm) asks the brick for **9 V**. Every PD brick of 18 W or more offers 9 V, which leaves ≈ 8.6 V at the card after the Schottky diode.
+  - A non-PD 5 V source would leave only ≈ 4.7 V, below the card's 5 V minimum. **Always use a PD brick.**
+- **Locking.** The USB-IF "Type-C Locking Connector" spec puts 2 × M2 screws 15 mm apart, one on each side of the receptacle. The rear panel has two M2 heat-set inserts at exactly that spacing, so a dual-screw locking USB-C cable screws in. A normal cable works too, just without the lock.
 - **LED resistors.** (3.3 V − 2.0 V) / 330 Ω ≈ 3.9 mA, which is under the 5 mA limit. Blue or white LEDs (Vf ≈ 3 V) would barely light; if you want them, drive them with a small N-MOSFET (2N7002) from VIN.
   - If the external LEDs are dim, **open the onboard-LED solder pad**. The onboard and external LEDs may share the same 5 mA output.
 - **Ground.** One star point at card pin 6. XLR pin 1 is DMX common. Do not tie it to anything else: the housing is plastic, so the module floats.
@@ -96,8 +100,9 @@ Full drawing: [`layout.svg`](layout.svg). All values are parameters in `cad/lume
 
 | Rear panel item | Position x, z (as seen from the front) | Cut-out |
 |---|---|---|
-| Locking DC jack | 20, 26 | Ø8.2 (**check your jack**) |
-| TERM toggle | 40, 26 | Ø6.2 |
+| USB-C receptacle (PD board behind) | 20, 24 | 9.4 × 3.8 rounded slot |
+| M2 lock-screw inserts | 12.5, 24 / 27.5, 24 | Ø3.2 for M2 × 3 heat-set inserts |
+| TERM toggle | 50, 26 | Ø6.2 |
 | Contact pad + / − | 30, 8 / 50, 8 | Ø3.2, M3 brass screw |
 
 **Inside (top view):**
@@ -108,7 +113,7 @@ Full drawing: [`layout.svg`](layout.svg). All values are parameters in `cad/lume
   - The header pins therefore point **up**, and the Dupont housing plus the wire bend clear the lid.
   - The U.FL also faces down: plug in the pigtail before screwing the card down.
 - A 30 × 20 mm perfboard with D1, D2, F1, D3 and C2 sits beside the card on printed rails.
-- The DC jack, TERM switch and contact pads sit at the rear.
+- At the rear: the PD trigger board on a printed pedestal, with its receptacle pushed into the panel slot and its face flush with the outside. Next to it are the TERM switch and contact pads. Fix the board with hot glue once the panel is in place.
 - The lid is held by 4 × M3 heat-set inserts in bosses at y = 40 and y = 98 mm, clear of the XLR bodies.
 
 **Underside:**
@@ -133,19 +138,19 @@ The panels slide into the grooves. That makes it cheap to try a different panel 
   - `part="seg1" | "seg2" | "seg3"`.
   - `part="desk"` gives a one-piece desk frame with feet (`desk_n` = 2 fits a 220 mm bed).
 - **Power path:**
-  1. One locking DC jack in the rear wall, fed by the same 9 V PD cable.
+  1. One USB-C input in the rear wall: the same cut-out, M2 lock inserts and 9 V PD trigger board as a module, on a pedestal in the wiring channel.
   2. A bus wire in the channel behind the pogo bar.
   3. Per slot, a 500 mA PTC.
   4. Two pogo pins per slot, sticking out ~2.5 mm from the pogo bar.
   5. The pins press on the module's brass pads, with about 1.5 mm of travel.
 - **Budget:** about 5 × 1.5 W = 7.5 W, so any 18 W+ PD brick is enough.
 - **Retention:** a printed tongue in the base snaps into the module's floor notch. Press the tab at the front edge down to pull the module out.
-- **Rear-wall windows:** each slot has a window, so the module's own DC jack and TERM switch stay reachable while it sits in the frame.
+- **Rear-wall windows:** each slot has a window, so the module's own USB-C input and TERM switch stay reachable while it sits in the frame.
 
 ## 5. Assembly (module)
-1. Print the tray, lid, front and rear panels. Press the M3 heat-set inserts into the bosses.
-2. Fit the XLRs, RP-SMA bulkhead, LED clips and LINK button to the front panel. Fit the DC jack, TERM switch and brass pad screws (with ring lugs inside) to the rear panel.
-3. Build the perfboard: D1, D2, F1, D3, C2. Leave fly-leads for VIN/GND to the header and leads to J1 and the pads.
+1. Print the tray, lid, front and rear panels. Press the M3 heat-set inserts into the bosses, and the two M2 inserts into the rear panel from the outside.
+2. Fit the XLRs, RP-SMA bulkhead, LED clips and LINK button to the front panel. Fit the TERM switch and brass pad screws (with ring lugs inside) to the rear panel.
+3. Set the PD trigger board to 9 V (solder bridge or resistor, see its datasheet) and solder short leads to its VOUT+/−. Build the perfboard: D1, D2, F1, D3, C2. Leave fly-leads for VIN/GND to the header and leads to U2 and the pads.
 4. Crimp the Dupont contacts for header pins 2, 4, 6, 8, 10, 11 and 12. Twist the DMX+ and DMX− wires together. GND (pin 6) is a short pigtail to the star point: XLR pin 1s, perfboard GND, LED cathodes, S1, C1.
 5. Solder R1/R2 inline at the LEDs (heat-shrink). Solder C1 across S1, and R3 on S2's lug.
 6. **Test before the card goes in** (see §7).
@@ -180,8 +185,10 @@ The panels slide into the grooves. That makes it cheap to try a different panel 
 ## 7. Test checklist
 **Bench, before the card is fitted:**
 - [ ] Every row of the wiring table has continuity, and there is no short VIN↔GND or DMX+↔DMX−.
-- [ ] 9 V on J1 gives ≈ 8.6 V at header pin 4. Reverse polarity gives 0 V.
-- [ ] Same two checks through the rear pads.
+- [ ] Before connecting it, plug the PD board into a brick and measure 9 V at VOUT.
+- [ ] With the brick on J1, header pin 4 reads ≈ 8.6 V.
+- [ ] Reverse polarity on the rear pads gives 0 V at pin 4.
+- [ ] 9 V on the rear pads gives ≈ 8.6 V at pin 4.
 - [ ] With 3.3 V through R1/R2 on pin 11 and pin 12, each LED lights.
 - [ ] Pin 2 ↔ 6 is short only while LINK is pressed.
 
@@ -199,7 +206,8 @@ The panels slide into the grooves. That makes it cheap to try a different panel 
 - [ ] Brick current is under 1 A at 9 V.
 
 ## 8. Check before you order or print
-- **Panel cut-outs:** the DC-jack, toggle, button and LED-clip holes are typical values. Measure your parts, set them in `lumenstack_params.scad`, and print one front and one rear panel as a fit test first.
+- **Panel cut-outs:** the toggle, button and LED-clip holes are typical values. Measure your parts, set them in `lumenstack_params.scad`, and print one front and one rear panel as a fit test first.
 - **Card mounting:** the exact height of the header plastic and TiMo module sets `standoff_h` and `header_pad_h`. Measure your card.
-- **Locking plug:** most USB-C PD trigger cables come with a plain 5.5/2.1 plug. Cut it off and fit a locking plug that matches your jack. Switchcraft 712A jacks need 761K plugs; Kycon KLDX jacks need KLDHT plugs.
+- **PD trigger board:** measure your board and set `pd_board` and `pd_rx_h`, the height of the receptacle centre above the board's underside. The pedestal height comes from these.
+- **Lock screws:** check your locking cable's screw pitch. The USB-IF dual-screw spec is 15 mm (`usbc_screw_sp`), but some industrial cables use other pitches, for example 18.5 mm.
 - **Antenna position:** if the modules sit in a metal rack, the front-mounted antenna is what gives you range. Do not move it to the rear.

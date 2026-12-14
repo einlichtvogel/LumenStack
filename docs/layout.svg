@@ -66,16 +66,18 @@
     <g id="rear" class="mm">
       <rect class="body" x="0" y="0" width="80" height="42" rx="1"/>
       <rect class="pnl" x="2.5" y="2" width="75" height="37.5"/>
-      <!-- locking DC jack (module x 20 → 60 seen from rear) -->
-      <polygon class="silver" points="66.5,16 63.25,21.6 56.75,21.6 53.5,16 56.75,10.4 63.25,10.4"/>
-      <circle class="ins" cx="60" cy="16" r="3.6"/><circle class="pin" cx="60" cy="16" r="1.0"/>
-      <!-- TERM toggle -->
-      <circle class="silver" cx="40" cy="16" r="4"/><rect class="silver" x="39" y="11" width="2" height="5" rx="1" style="fill:#d0d0d0"/>
+      <!-- USB-C receptacle + 2 × M2 lock inserts (module x 20 → 60 seen from rear) -->
+      <rect class="silver" x="55.3" y="16.1" width="9.4" height="3.8" rx="1.9"/>
+      <rect class="ins" x="56.4" y="17.0" width="7.2" height="2.0" rx="1"/>
+      <circle class="brass" cx="52.5" cy="18" r="1.6"/><circle class="hole" cx="52.5" cy="18" r="0.9"/>
+      <circle class="brass" cx="67.5" cy="18" r="1.6"/><circle class="hole" cx="67.5" cy="18" r="0.9"/>
+      <!-- TERM toggle (module x 50 → 30) -->
+      <circle class="silver" cx="30" cy="16" r="4"/><rect class="silver" x="29" y="11" width="2" height="5" rx="1" style="fill:#d0d0d0"/>
       <!-- rear contact pads -->
       <circle class="brass" cx="50" cy="34" r="2.8"/>
       <circle class="brass" cx="30" cy="34" r="2.8"/>
-      <text class="lbls" x="60" y="7.6">9–24 V DC</text>
-      <text class="lbls" x="40" y="8.6">TERM</text>
+      <text class="lbls" x="60" y="11.7">USB-C PD</text>
+      <text class="lbls" x="30" y="9.7">TERM</text>
       <text class="lbl" x="56" y="35.2">+</text>
       <text class="lbl" x="36" y="35.2">−</text>
     </g>
@@ -106,8 +108,10 @@
       <!-- perfboard -->
       <rect class="pcb" x="55.5" y="62" width="20" height="30"/>
       <!-- rear parts -->
-      <rect class="part" x="14" y="88" width="12" height="17.5" rx="1.5"/>
-      <rect class="ghost" x="36" y="94" width="8" height="11.5"/>
+      <rect class="part" x="13.75" y="84.5" width="12.5" height="20.5" style="fill:#d8d8d8"/>
+      <rect x="14.75" y="84.5" width="10.5" height="21" fill="#2c3e91" stroke="#111" stroke-width="0.8"/>
+      <rect class="silver" x="15.5" y="98" width="9" height="7.5"/>
+      <rect class="ghost" x="46" y="94" width="8" height="11.5"/>
       <rect class="brass" x="28.4" y="101" width="3.2" height="4.5"/><rect class="brass" x="48.4" y="101" width="3.2" height="4.5"/>
     </g>
 
@@ -132,7 +136,7 @@
   <!-- ================= REAR ================= -->
   <text x="480" y="96" class="t h">REAR (seen from behind)</text>
   <use xlink:href="#rear" transform="translate(480,110) scale(4)"/>
-  <text x="480" y="300" class="ts">◎ locking DC jack (standalone) · TERM = 120 Ω on/off</text>
+  <text x="480" y="300" class="ts">▭ USB-C PD 9 V + 2 × M2 lock inserts · TERM = 120 Ω</text>
   <text x="480" y="315" class="ts">● brass pads +/− (M3 screws): frame pogo pins press on them</text>
 
   <!-- side legend for front -->
@@ -146,7 +150,7 @@
     <text x="840" y="222">DMX LED green 3 mm ········ Ø4 clip @ (74, 24)</text>
     <text x="840" y="238">LINK button 7 mm N.O. ······ Ø7.2 @ (69, 10)</text>
     <text x="840" y="262" class="t h" font-size="13">Rear panel</text>
-    <text x="840" y="284">DC jack Ø8.2 @ (20, 26) · TERM Ø6.2 @ (40, 26)</text>
+    <text x="840" y="284">USB-C 9.4×3.8 + 2× M2 @15 mm (20, 24) · TERM (50, 26)</text>
     <text x="840" y="300">Pads + @ (30, 8) · − @ (50, 8), M3 brass</text>
     <text x="840" y="316">(module coords, i.e. as seen from the FRONT)</text>
   </g>
@@ -162,7 +166,7 @@
   <path class="wire-r" d="M 230 500 C 300 520, 320 560, 322 610"/>
   <!-- header → LEDs/button (front right) -->
   <path class="wire-k" d="M 236 492 C 280 470, 320 430, 326 406"/>
-  <!-- perfboard → DC jack, pads -->
+  <!-- perfboard → USB-C PD board, pads -->
   <path class="wire-r" d="M 322 730 C 300 760, 200 760, 140 734"/>
   <path class="wire-r" d="M 322 730 C 300 780, 250 780, 182 766"/>
   <!-- U.FL → RP-SMA pigtail -->
@@ -181,7 +185,7 @@
     <circle class="callout" cx="220" cy="588" r="9"/><text class="cn" x="220" y="592">5</text>
     <circle class="callout" cx="342" cy="650" r="9"/><text class="cn" x="342" y="654">6</text>
     <circle class="callout" cx="140" cy="776" r="9"/><text class="cn" x="140" y="780">7</text>
-    <circle class="callout" cx="218" cy="760" r="9"/><text class="cn" x="218" y="764">8</text>
+    <circle class="callout" cx="300" cy="752" r="9"/><text class="cn" x="300" y="756">8</text>
     <circle class="callout" cx="252" cy="790" r="9"/><text class="cn" x="252" y="794">9</text>
     <circle class="callout" cx="370" cy="526" r="9"/><text class="cn" x="370" y="530">10</text>
   </g>
@@ -195,7 +199,7 @@
     <text x="440" y="492">    at the antenna end + a printed pad under the header end; U.FL faces down,</text>
     <text x="440" y="508">    so plug in the pigtail before mounting (purple)</text>
     <text x="440" y="528">6  Perfboard 30 × 20 mm on rails: D1, D2, F1, D3, C2 (power section)</text>
-    <text x="440" y="548">7  Locking DC jack, ~17 mm deep body</text>
+    <text x="440" y="548">7  USB-C PD trigger board (9 V) on a printed pedestal, receptacle flush in the panel</text>
     <text x="440" y="568">8  TERM toggle switch with R3 120 Ω soldered directly on its lugs</text>
     <text x="440" y="588">9  Brass M3 screws as rear contact pads + ring lugs inside</text>
     <text x="440" y="608">10 Lid bosses with M3 heat-set inserts (4×), clear of the XLR bodies</text>
@@ -233,8 +237,8 @@
   <text x="1090" y="916" class="ts">1U = 44.45</text>
   <g class="ts" font-size="12">
     <text x="20" y="1026">• Printed as 3 segments (2 + 1 + 2 slots, ≤ ~200 mm each), joined with dovetail keys + glue at the red lines. Frame depth ≈ 143 mm.</text>
-    <text x="20" y="1044">• Behind each slot: pogo bar with 2 spring pins (+/−) → 500 mA PTC per slot → bus wire → ONE locking DC jack in the rear wall (9 V USB-C PD, ≥ 18 W brick).</text>
+    <text x="20" y="1044">• Behind each slot: pogo bar with 2 spring pins (+/−) → 500 mA PTC per slot → bus wire → ONE USB-C PD input (9 V trigger) in the rear wall, ≥ 18 W brick.</text>
     <text x="20" y="1062">• Modules slide in on guide ridges, a printed tongue in the frame base snaps into the module's floor notch. Press the tongue tab down to release.</text>
-    <text x="20" y="1080">• The rear-wall windows keep each module's own DC jack + TERM switch reachable. Desk frame = the same slot geometry, 2–3 slots, feet instead of ears.</text>
+    <text x="20" y="1080">• The rear-wall windows keep each module's own USB-C + TERM switch reachable. Desk frame = the same slot geometry, 2–3 slots, feet instead of ears.</text>
   </g>
 </svg>

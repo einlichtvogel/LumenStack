@@ -44,6 +44,14 @@ module tray() {
             // support pad under the header plastic (header end)
             translate([card_x0 + 4, card_y0 + 1, 0])
                 cube([card_w - 8, 6, floor_t + header_pad_h]);
+            // pedestal for the USB-C PD trigger board (receptacle at the rear panel)
+            translate([usbc_c[0] - pd_board[0] / 2 - 1, rear_panel_y - pd_board[1] + 1, 0])
+                difference() {
+                    cube([pd_board[0] + 2, pd_board[1] - 1.5, usbc_c[1] - pd_rx_h]);
+                    // shallow seat for hot glue / double-sided tape
+                    translate([1, -0.01, usbc_c[1] - pd_rx_h - 0.8])
+                        cube([pd_board[0], pd_board[1], 1]);
+                }
             // perfboard rails (30 × 20 board beside the card, rear-right)
             for (y = [62, 62 + 30 - 2])
                 translate([card_x0 + card_w + 3, y, 0])
@@ -144,9 +152,24 @@ module front_panel() {
 module rear_panel() {
     translate([0, rear_panel_y, 0]) rotate([90, 0, 0]) mirror([0, 0, 1])
     difference() {
+      union() {
+        rear_panel_plate();
+        // inside bosses for the M2 lock-screw inserts (z < 0 = inside the module)
+        if (usbc_boss_h > 0) for (s = [-1, 1])
+            translate([usbc_c[0] + s * usbc_screw_sp / 2, usbc_c[1], -usbc_boss_h])
+                cylinder(d = usbc_boss_d, h = usbc_boss_h + 0.01);
+      }
+      for (s = [-1, 1])
+          translate([usbc_c[0] + s * usbc_screw_sp / 2, usbc_c[1], -usbc_boss_h - 0.01])
+              cylinder(d = usbc_insert_d, h = usbc_boss_h + panel_t + 0.02);
+    }
+}
+
+module rear_panel_plate() {
+    difference() {
         linear_extrude(panel_t) difference() {
             panel_blank();
-            translate(dc_c) circle(d = dc_d);
+            usbc_cutout(usbc_c);
             translate(term_c) circle(d = term_d);
             translate(pad_pos_c) circle(d = pad_d);
             translate(pad_neg_c) circle(d = pad_d);
@@ -154,7 +177,7 @@ module rear_panel() {
         // labels sit on the face that points rearwards (z = panel_t side);
         // mirrored in x so they read correctly when looking at the rear.
         translate([0, 0, panel_t - 0.59]) {
-            rlabel("9-24V DC", [dc_c[0], dc_c[1] + 8], 2.6);
+            rlabel("USB-C PD", [usbc_c[0], usbc_c[1] + 7], 2.6);
             rlabel("TERM",     [term_c[0], term_c[1] + 7], 2.6);
             rlabel("+",        [pad_pos_c[0] - 6, pad_pos_c[1]], 3.5);
             rlabel("-",        [pad_neg_c[0] - 6, pad_neg_c[1]], 3.5);
