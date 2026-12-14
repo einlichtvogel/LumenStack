@@ -1,0 +1,205 @@
+# LumenStack: modular CRMX transceiver
+
+A modular wireless-DMX (CRMX) transceiver system. Each module holds:
+- one **Radical Wireless LUMEN CARD** (LumenRadio TiMoTwo FX),
+- a 3-pin XLR **DMX IN** and a 3-pin XLR **DMX OUT/THRU**,
+- a **LINK** button,
+- **STATUS** and **DMX** LEDs,
+- a **locking 5.5/2.1 DC jack** powered from a USB-C brick.
+
+There is **one module design** (a 1U-height "cassette") with two ways to use it:
+
+| Use | How it gets power |
+|---|---|
+| **Standalone** | Its own locking DC jack, fed by a USB-C PD → 9 V cable |
+| **Cassette frame** (19" 1U rack, 5 slots, or a 2–3 slot desk frame) | Two brass pads on the module's rear touch spring-loaded pogo pins in the frame. One brick powers the whole frame. |
+
+The two inputs are diode-OR'd inside the module, so it is safe to connect both at once.
+
+Related files:
+- [`wiring-diagram.svg`](wiring-diagram.svg): wiring
+- [`layout.svg`](layout.svg): panels, inside layout, frame
+- [`bom.csv`](bom.csv): parts list
+- `../cad/*.scad`: parametric enclosures (OpenSCAD)
+
+---
+
+## 1. Lumen Card facts used here
+Source: manual v1.3, PCB rev v1.0.1.
+
+| | |
+|---|---|
+| Supply | 5–36 VDC, max 300 mA |
+| Size | 65 × 25 × 3 mm. Two Ø3 mm holes at the antenna end, 19.75 mm apart, 2.7 mm from the edge |
+| Antenna | U.FL / IPEX socket |
+| Header | 2 × 6, 2.54 mm pitch, pins on the underside |
+| Digital outputs | 3.3 V, **max 5 mA** |
+| LINK input | Pulled up to 3.3 V; pull it to GND to press (100 nF across the switch) |
+| Onboard LED solder pad | Closed = onboard LEDs on, open = off |
+
+| Pin | Signal | Used | Pin | Signal | Used |
+|---|---|---|---|---|---|
+| 1 | Radio LVL0 < 10 % | – (reserve) | 2 | LINK button | ✔ S1 |
+| 3 | Radio LVL1 > 20 % | – | 4 | **VDD** | ✔ power |
+| 5 | Radio LVL2 > 40 % | – | 6 | **GND** | ✔ star point |
+| 7 | Radio LVL3 > 60 % | – | 8 | **DMX −** | ✔ XLR pin 2 |
+| 9 | Radio LVL4 > 80 % | – | 10 | **DMX +** | ✔ XLR pin 3 |
+| 11 | DMX LED | ✔ LED1 | 12 | STATUS LED | ✔ LED2 |
+
+The radio-level pins are left free for a later LED-bar add-on.
+
+## 2. Wiring plan (per module)
+
+See [`wiring-diagram.svg`](wiring-diagram.svg) for the schematic. A 2×6 Dupont housing sits on the card header, so the card can be removed.
+
+| # | From | Via | To |
+|---|---|---|---|
+| 1 | J1 DC jack **tip (+)** | D1 SS14 (anode → cathode) | node VIN-raw |
+| 2 | Rear pad **P1 (+)** | D2 SS14 (anode → cathode) | node VIN-raw |
+| 3 | VIN-raw | F1 PTC 500 mA | **VIN** → card **pin 4** |
+| 4 | VIN | D3 SMAJ24A (cathode at VIN) and C2 10 µF/50 V | GND |
+| 5 | J1 **sleeve**, rear pad **P2 (−)** | – | GND star = card **pin 6** |
+| 6 | Card **pin 10 DMX+** | twisted pair | XLR IN **pin 3** and XLR OUT **pin 3** |
+| 7 | Card **pin 8 DMX−** | twisted pair | XLR IN **pin 2** and XLR OUT **pin 2** |
+| 8 | Card **pin 6 GND** | – | XLR IN **pin 1** and XLR OUT **pin 1** |
+| 9 | Card **pin 2 LINK** | S1 (N.O.), with C1 100 nF in parallel | GND |
+| 10 | Card **pin 11 DMX** | R1 330 Ω → LED1 **green** | GND |
+| 11 | Card **pin 12 STATUS** | R2 330 Ω → LED2 **amber** | GND |
+| 12 | XLR OUT pin 2 | R3 120 Ω + S2 TERM (optional) | XLR OUT pin 3 |
+| 13 | Card U.FL | U.FL → RP-SMA pigtail | Antenna on the front panel |
+
+### Why these choices
+- **9 V supply.** Every USB-C PD brick of 18 W or more offers 9 V. That leaves ≈ 8.6 V at the card after the Schottky diode. Plain 5 V USB would fall below the card's 5 V minimum once the diode drop is taken off.
+- **LED resistors.** (3.3 V − 2.0 V) / 330 Ω ≈ 3.9 mA, which is under the 5 mA limit. Blue or white LEDs (Vf ≈ 3 V) would barely light; if you want them, drive them with a small N-MOSFET (2N7002) from VIN.
+  - If the external LEDs are dim, **open the onboard-LED solder pad**. The onboard and external LEDs may share the same 5 mA output.
+- **Ground.** One star point at card pin 6. XLR pin 1 is DMX common. Do not tie it to anything else: the housing is plastic, so the module floats.
+- **IN and OUT are in parallel.**
+  - In **TX** mode, the console plugs into IN and OUT is a thru to local fixtures.
+  - In **RX** mode, the card *drives* the bus, so both XLRs are outputs. **Never connect a console to a module in RX mode.**
+  - There is no built-in termination. Use S2 TERM (or a terminator plug) only at the last device of a line.
+- **TVS SMAJ24A.** It protects against hot-plug spikes but limits the input to 24 V. That is fine for a 9 V supply. If you want to run on up to 36 V, use an SMAJ33A.
+
+## 3. Physical layout
+
+Full drawing: [`layout.svg`](layout.svg). All values are parameters in `cad/lumenstack_params.scad`.
+
+**Module:** 80 × 42 × 110 mm (W × H × D), PETG, 2.5 mm walls.
+
+| Front panel item | Position x, z (mm, from front-bottom-left) | Cut-out |
+|---|---|---|
+| XLR IN male NC3MD-L-1 | 16, 21 | Ø24 + 2× M3 on the diagonal, 19 × 24 |
+| XLR OUT female NC3FD-L-1 | 45, 21 | same |
+| Antenna RP-SMA | 69, 34 | Ø6.6 |
+| STA LED (amber) | 64, 24 | Ø4 clip |
+| DMX LED (green) | 74, 24 | Ø4 clip |
+| LINK button | 69, 10 | Ø7.2 |
+
+| Rear panel item | Position x, z (as seen from the front) | Cut-out |
+|---|---|---|
+| Locking DC jack | 20, 26 | Ø8.2 (**check your jack**) |
+| TERM toggle | 40, 26 | Ø6.2 |
+| Contact pad + / − | 30, 8 / 50, 8 | Ø3.2, M3 brass screw |
+
+**Inside (top view):**
+- The XLR bodies take the first ~25 mm behind the front panel.
+- The Lumen Card lies **inverted** (components down) from y = 30 to 95 mm, centred in the width.
+  - At the antenna end it sits on 2 × M2.5 standoffs 8 mm high.
+  - At the header end it rests on a printed pad.
+  - The header pins therefore point **up**, and the Dupont housing plus the wire bend clear the lid.
+  - The U.FL also faces down: plug in the pigtail before screwing the card down.
+- A 30 × 20 mm perfboard with D1, D2, F1, D3 and C2 sits beside the card on printed rails.
+- The DC jack, TERM switch and contact pads sit at the rear.
+- The lid is held by 4 × M3 heat-set inserts in bosses at y = 40 and y = 98 mm, clear of the XLR bodies.
+
+**Underside:**
+- A 12 × 4 × 1.2 mm latch notch near the front, for the frame's snap tongue.
+- 4 recesses for stick-on rubber feet.
+
+### Printed parts (`cad/lumenstack_module.scad`)
+| Part | Notes |
+|---|---|
+| `tray` | Floor, side walls, panel grooves, standoffs, bosses, perfboard rails, latch notch |
+| `lid` | Countersunk screws, vent slots above the card |
+| `front` | Panel with debossed labels IN / OUT / STA / DMX / LINK |
+| `rear` | Panel with labels 9–24 V DC / TERM / + / − |
+
+The panels slide into the grooves. That makes it cheap to try a different panel layout, or to reprint a panel for a different connector, without reprinting the tray.
+
+## 4. Cassette frame (`cad/lumenstack_frame.scad`)
+- **19" 1U, 5 slots at 82 mm pitch.** The module is 80 mm wide, with 1.5 mm guide ridges between slots. The frame is 43.6 mm high, under the 44.45 mm of 1U.
+  - Rack ears are 482.6 mm overall, with slots 465.1 mm apart.
+  - Depth is ≈ 143 mm.
+- **Printing:** three segments (2 + 1 + 2 slots, each ≤ ~200 mm) with dovetail keys in the base, the pogo bar and the rear wall. Glue the joints.
+  - `part="seg1" | "seg2" | "seg3"`.
+  - `part="desk"` gives a one-piece desk frame with feet (`desk_n` = 2 fits a 220 mm bed).
+- **Power path:**
+  1. One locking DC jack in the rear wall, fed by the same 9 V PD cable.
+  2. A bus wire in the channel behind the pogo bar.
+  3. Per slot, a 500 mA PTC.
+  4. Two pogo pins per slot, sticking out ~2.5 mm from the pogo bar.
+  5. The pins press on the module's brass pads, with about 1.5 mm of travel.
+- **Budget:** about 5 × 1.5 W = 7.5 W, so any 18 W+ PD brick is enough.
+- **Retention:** a printed tongue in the base snaps into the module's floor notch. Press the tab at the front edge down to pull the module out.
+- **Rear-wall windows:** each slot has a window, so the module's own DC jack and TERM switch stay reachable while it sits in the frame.
+
+## 5. Assembly (module)
+1. Print the tray, lid, front and rear panels. Press the M3 heat-set inserts into the bosses.
+2. Fit the XLRs, RP-SMA bulkhead, LED clips and LINK button to the front panel. Fit the DC jack, TERM switch and brass pad screws (with ring lugs inside) to the rear panel.
+3. Build the perfboard: D1, D2, F1, D3, C2. Leave fly-leads for VIN/GND to the header and leads to J1 and the pads.
+4. Crimp the Dupont contacts for header pins 2, 4, 6, 8, 10, 11 and 12. Twist the DMX+ and DMX− wires together. GND (pin 6) is a short pigtail to the star point: XLR pin 1s, perfboard GND, LED cathodes, S1, C1.
+5. Solder R1/R2 inline at the LEDs (heat-shrink). Solder C1 across S1, and R3 on S2's lug.
+6. **Test before the card goes in** (see §7).
+7. Plug the U.FL pigtail into the card. Mount the card inverted on its standoffs, and plug in the Dupont housing.
+8. Slide in the panels, close the lid, and stick on the feet if the module will be standalone.
+
+## 6. Operation (from the manual)
+- **TX/RX mode:** set it in the LumenRadio **Toolbox** app over Bluetooth, or with the button sequence:
+  1. Press LINK 5 times, then hold it.
+  2. STATUS flashes fast for RX, slow for TX.
+  3. Each short press toggles the mode.
+  4. A long press saves it.
+  - If nothing is pressed for 15 s, the change is cancelled.
+- **Link:** short-press LINK on the **TX**. Unlinked receivers flash for 10 s, then STATUS stays on.
+- **Unlink:** hold LINK for more than 3 s. On the TX this unlinks all receivers; on an RX it unlinks only that receiver.
+- **Bluetooth on/off:** 1 short press, then 1 long press.
+- **STATUS LED:**
+
+| Mode | STATUS LED | Meaning |
+|---|---|---|
+| TX | Short blinks | Standby, no valid DMX |
+| TX | Steady | Valid DMX |
+| TX | Fast flash | Searching for or unlinking receivers |
+| RX | Off | Not linked |
+| RX | Fast flash | Linked, transmitter out of reach |
+| RX | Short blinks | Connected, no DMX |
+| RX | Steady | Receiving DMX |
+
+- **DMX LED:** on when the card has valid DMX.
+- **RDM:** works only in RX mode.
+
+## 7. Test checklist
+**Bench, before the card is fitted:**
+- [ ] Every row of the wiring table has continuity, and there is no short VIN↔GND or DMX+↔DMX−.
+- [ ] 9 V on J1 gives ≈ 8.6 V at header pin 4. Reverse polarity gives 0 V.
+- [ ] Same two checks through the rear pads.
+- [ ] With 3.3 V through R1/R2 on pin 11 and pin 12, each LED lights.
+- [ ] Pin 2 ↔ 6 is short only while LINK is pressed.
+
+**With the card fitted:**
+- [ ] The card's PWR LED is on and the external STATUS LED shows a pattern.
+
+**Function:**
+- [ ] Set module A to TX and module B to RX, then link them.
+- [ ] DMX from a console into A's IN lights the DMX LED on both modules, and a fixture on B's OUT responds.
+- [ ] A second fixture on A's OUT also responds (thru).
+
+**Frame:**
+- [ ] All 5 modules power up from one brick.
+- [ ] Hot-pulling a module does not reset the others.
+- [ ] Brick current is under 1 A at 9 V.
+
+## 8. Check before you order or print
+- **Panel cut-outs:** the DC-jack, toggle, button and LED-clip holes are typical values. Measure your parts, set them in `lumenstack_params.scad`, and print one front and one rear panel as a fit test first.
+- **Card mounting:** the exact height of the header plastic and TiMo module sets `standoff_h` and `header_pad_h`. Measure your card.
+- **Locking plug:** most USB-C PD trigger cables come with a plain 5.5/2.1 plug. Cut it off and fit a locking plug that matches your jack. Switchcraft 712A jacks need 761K plugs; Kycon KLDX jacks need KLDHT plugs.
+- **Antenna position:** if the modules sit in a metal rack, the front-mounted antenna is what gives you range. Do not move it to the rear.

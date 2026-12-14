@@ -1,0 +1,34 @@
+section,ref,part,example / spec,qty per module,qty for 5-slot frame,notes
+module,U1,Lumen Card,Radical Wireless LUMEN CARD (TiMoTwo FX),1,,PCB rev v1.0.1
+module,J2,XLR 3-pin male panel (DMX IN),Neutrik NC3MD-L-1,1,,D-size; 2x M3x8 + nuts
+module,J3,XLR 3-pin female panel (DMX OUT/THRU),Neutrik NC3FD-L-1,1,,D-size; 2x M3x8 + nuts
+module,J1,Locking DC jack 5.5/2.1 panel,Switchcraft 712A or Kycon KLDX-0202 series,1,,check panel hole (param dc_d = 8.2 mm)
+module,S1,Momentary push button N.O. 7 mm,e.g. PBS-110 / R13-507,1,,LINK
+module,S2,Mini toggle SPST 6 mm (optional),e.g. MTS-101,1,,TERM
+module,R1 R2,Resistor 330 Ohm 1/4 W,,2,,LED series resistors
+module,R3,Resistor 120 Ohm 1/4 W (optional),,1,,DMX termination via S2
+module,C1,Capacitor 100 nF ceramic,,1,,across S1 (per manual)
+module,C2,Electrolytic 10 uF / 50 V,,1,,at card VDD/GND
+module,D1 D2,Schottky diode 1 A 40 V,SS14 / 1N5819,2,,reverse polarity + diode-OR
+module,D3,TVS diode unidirectional 24 V,SMAJ24A / P6KE27A,1,,limits input to 24 V
+module,F1,PTC resettable fuse 500 mA hold,e.g. MF-R050,1,,
+module,LED1,LED 3 mm green + panel clip,,1,,DMX
+module,LED2,LED 3 mm amber/yellow + panel clip,,1,,STATUS (not blue: Vf too high for 3.3 V output)
+module,ANT,U.FL to RP-SMA bulkhead pigtail ~100 mm + 2.4 GHz antenna,,1,,plug in U.FL before mounting the card
+module,X1,2x6 Dupont female housing + 12 crimp contacts,2.54 mm,1,,makes the card removable (only 7 contacts needed)
+module,PB1,Perfboard 30 x 20 mm,,1,,power section
+module,P1 P2,Rear contact pads,M3x6 brass screw + nut + ring lug,2,,frame pogo pins press on the heads
+module,HW1,Standoff / screw M2.5,M2.5 x 6 self-tapping or standoff + screw,2,,card mount
+module,HW2,M3 heat-set insert,M3 x 5.7 x 4.0,4,,lid bosses
+module,HW3,M3 x 6 countersunk screw,,4,,lid
+module,HW4,Rubber feet stick-on 10 mm,,4,,standalone only
+module,W1,Wire 24 AWG twisted pair + 0.25 mm2 hook-up,,~0.5 m,,DMX twisted; power 0.25 mm2
+module,PRINT,Printed parts: tray + lid + front panel + rear panel,PETG,1 set,,cad/lumenstack_module.scad
+power,PSU1,USB-C PD trigger cable 9 V to 5.5/2.1,refit with a LOCKING plug (Switchcraft 761K / Kycon KLDHT),1,1,one per standalone module; one per frame
+power,PSU2,USB-C PD power brick >= 18 W,must support 9 V PD,1,1,
+frame,FP1,Pogo pin + receptacle,P75-E2 + R75-2W (or Mill-Max 0906 spring pin),,10,2 per slot
+frame,FF1,PTC fuse 500 mA,MF-R050,,5,1 per slot
+frame,FJ1,Locking DC jack 5.5/2.1 panel,same as J1,,1,frame power input
+frame,FW1,Wire 0.5 mm2 red/black,,,~1 m,bus behind the pogo bar
+frame,FH1,M6 rack screws + cage nuts,,,4,19" mounting
+frame,FPRINT,Printed parts: 3 frame segments (or 1 desk frame),PETG,,1 set,cad/lumenstack_frame.scad; glue the dovetails

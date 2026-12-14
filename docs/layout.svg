@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 1110" width="1200" height="1110" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <style>
+    .mm * { vector-effect: non-scaling-stroke; }
+    .body { fill: #2b2b2b; stroke: #000; stroke-width: 1.5; }
+    .pnl  { fill: #3b3b3b; stroke: #111; stroke-width: 1; }
+    .silver { fill: #b7bcc2; stroke: #555; stroke-width: 1; }
+    .ins  { fill: #4a4a4a; stroke: #222; stroke-width: 1; }
+    .pin  { fill: #d9b440; stroke: #7a6420; stroke-width: 0.8; }
+    .hole { fill: #111; stroke: #000; stroke-width: 0.8; }
+    .brass{ fill: #c9a227; stroke: #6b5512; stroke-width: 1; }
+    .lbl  { fill: #e6e6e6; font-size: 2.4px; font-weight: bold; text-anchor: middle; }
+    .lbls { fill: #e6e6e6; font-size: 2.1px; font-weight: bold; text-anchor: middle; }
+    .t   { fill: #111; }
+    .ts  { fill: #444; font-size: 11px; }
+    .h   { font-weight: bold; }
+    .dim { stroke: #c0392b; stroke-width: 1; fill: none; }
+    .dimt{ fill: #c0392b; font-size: 12px; }
+    .tv  { fill: #f2f2f2; stroke: #111; stroke-width: 1.5; }
+    .tw  { fill: #bdbdbd; stroke: #555; stroke-width: 0.8; }
+    .card{ fill: #1d6b3a; fill-opacity: 0.85; stroke: #0b3d1f; stroke-width: 1.2; }
+    .pcb { fill: #c8a96b; stroke: #6d5a32; stroke-width: 1; }
+    .part{ fill: #9aa0a6; stroke: #444; stroke-width: 1; }
+    .ghost{ fill: none; stroke: #555; stroke-width: 1; stroke-dasharray: 3 2; }
+    .wire-b { fill: none; stroke: #1f5fa8; stroke-width: 2; }
+    .wire-r { fill: none; stroke: #c0392b; stroke-width: 2; }
+    .wire-k { fill: none; stroke: #111; stroke-width: 1.5; stroke-dasharray: 4 2; }
+    .wire-a { fill: none; stroke: #8e44ad; stroke-width: 1.8; stroke-dasharray: 6 3; }
+    .callout { fill: #fff; stroke: #111; stroke-width: 1; }
+    .cn  { font-size: 10px; font-weight: bold; text-anchor: middle; fill: #111; }
+  </style>
+
+  <defs>
+    <!-- ======= FRONT PANEL, mm units, viewed from the front (x right, y = 42 − z) ======= -->
+    <g id="front" class="mm">
+      <rect class="body" x="0" y="0" width="80" height="42" rx="1"/>
+      <rect class="pnl" x="2.5" y="2" width="75" height="37.5"/>
+      <!-- XLR IN (male) -->
+      <rect class="silver" x="3" y="5.5" width="26" height="31" rx="2.5"/>
+      <circle class="ins" cx="16" cy="21" r="10.5"/>
+      <circle class="pin" cx="12" cy="18" r="1.1"/><circle class="pin" cx="20" cy="18" r="1.1"/><circle class="pin" cx="16" cy="25" r="1.1"/>
+      <circle class="hole" cx="6.5" cy="9" r="1.4"/><circle class="hole" cx="25.5" cy="33" r="1.4"/>
+      <!-- XLR OUT (female, latch on top) -->
+      <rect class="silver" x="32" y="5.5" width="26" height="31" rx="2.5"/>
+      <circle class="ins" cx="45" cy="21" r="10.5"/>
+      <circle class="hole" cx="41" cy="18" r="1.3"/><circle class="hole" cx="49" cy="18" r="1.3"/><circle class="hole" cx="45" cy="25" r="1.3"/>
+      <rect class="silver" x="42" y="6.5" width="6" height="3" rx="0.8" style="fill:#8d939a"/>
+      <circle class="hole" cx="35.5" cy="9" r="1.4"/><circle class="hole" cx="54.5" cy="33" r="1.4"/>
+      <!-- antenna RP-SMA -->
+      <polygon class="silver" points="73.6,8 71.3,12 66.7,12 64.4,8 66.7,4 71.3,4"/>
+      <circle class="pin" cx="69" cy="8" r="3.2"/><circle class="hole" cx="69" cy="8" r="1.2"/>
+      <!-- LEDs -->
+      <circle class="ins" cx="64" cy="18" r="2.5"/><circle cx="64" cy="18" r="1.5" fill="#f5a623"/>
+      <circle class="ins" cx="74" cy="18" r="2.5"/><circle cx="74" cy="18" r="1.5" fill="#2ecc71"/>
+      <!-- LINK button -->
+      <circle class="silver" cx="69" cy="32" r="4.5"/><circle cx="69" cy="32" r="3.2" fill="#d0d0d0" stroke="#666" stroke-width="0.8"/>
+      <!-- labels -->
+      <text class="lbl" x="16" y="38.9">IN</text>
+      <text class="lbl" x="45" y="38.9">OUT</text>
+      <text class="lbls" x="64" y="23">STA</text>
+      <text class="lbls" x="74" y="23">DMX</text>
+      <text class="lbls" x="69" y="26.8">LINK</text>
+    </g>
+
+    <!-- ======= REAR PANEL, mm units, viewed from the REAR (mirrored x) ======= -->
+    <g id="rear" class="mm">
+      <rect class="body" x="0" y="0" width="80" height="42" rx="1"/>
+      <rect class="pnl" x="2.5" y="2" width="75" height="37.5"/>
+      <!-- locking DC jack (module x 20 → 60 seen from rear) -->
+      <polygon class="silver" points="66.5,16 63.25,21.6 56.75,21.6 53.5,16 56.75,10.4 63.25,10.4"/>
+      <circle class="ins" cx="60" cy="16" r="3.6"/><circle class="pin" cx="60" cy="16" r="1.0"/>
+      <!-- TERM toggle -->
+      <circle class="silver" cx="40" cy="16" r="4"/><rect class="silver" x="39" y="11" width="2" height="5" rx="1" style="fill:#d0d0d0"/>
+      <!-- rear contact pads -->
+      <circle class="brass" cx="50" cy="34" r="2.8"/>
+      <circle class="brass" cx="30" cy="34" r="2.8"/>
+      <text class="lbls" x="60" y="7.6">9–24 V DC</text>
+      <text class="lbls" x="40" y="8.6">TERM</text>
+      <text class="lbl" x="56" y="35.2">+</text>
+      <text class="lbl" x="36" y="35.2">−</text>
+    </g>
+
+    <!-- ======= TOP VIEW, lid removed, mm units (x right, y = depth, front at top) ======= -->
+    <g id="top" class="mm">
+      <rect class="tv" x="0" y="0" width="80" height="110"/>
+      <rect class="tw" x="0" y="0" width="2.5" height="110"/>
+      <rect class="tw" x="77.5" y="0" width="2.5" height="110"/>
+      <rect class="tw" x="1.3" y="1.5" width="77.4" height="3"/>
+      <rect class="tw" x="1.3" y="105.5" width="77.4" height="3"/>
+      <!-- lid bosses -->
+      <rect class="tw" x="2.5" y="36.5" width="7" height="7"/><rect class="tw" x="70.5" y="36.5" width="7" height="7"/>
+      <rect class="tw" x="2.5" y="94.5" width="7" height="7"/><rect class="tw" x="70.5" y="94.5" width="7" height="7"/>
+      <!-- XLR bodies behind the front panel -->
+      <rect class="part" x="5" y="4.5" width="22" height="20" rx="2"/>
+      <rect class="part" x="34" y="4.5" width="22" height="20" rx="2"/>
+      <!-- antenna bulkhead, LEDs, button -->
+      <rect class="part" x="65.8" y="4.5" width="6.4" height="11"/>
+      <rect class="part" x="62.5" y="4.5" width="3" height="6"/><rect class="part" x="72.5" y="4.5" width="3" height="6"/>
+      <rect class="part" x="65.5" y="4.5" width="7" height="9" style="fill:#7d8288"/>
+      <!-- Lumen Card (inverted) -->
+      <rect class="card" x="27.5" y="30" width="25" height="65" rx="2.5"/>
+      <rect x="32.4" y="31" width="15.2" height="6" fill="#111"/>
+      <circle cx="30.6" cy="92.3" r="1.5" fill="#ddd" stroke="#333" stroke-width="0.6"/>
+      <circle cx="49.4" cy="92.3" r="1.5" fill="#ddd" stroke="#333" stroke-width="0.6"/>
+      <rect class="ghost" x="30" y="58" width="20" height="30"/>
+      <!-- perfboard -->
+      <rect class="pcb" x="55.5" y="62" width="20" height="30"/>
+      <!-- rear parts -->
+      <rect class="part" x="14" y="88" width="12" height="17.5" rx="1.5"/>
+      <rect class="ghost" x="36" y="94" width="8" height="11.5"/>
+      <rect class="brass" x="28.4" y="101" width="3.2" height="4.5"/><rect class="brass" x="48.4" y="101" width="3.2" height="4.5"/>
+    </g>
+
+    <!-- a frame slot with a module front, mm units -->
+    <g id="slot">
+      <use xlink:href="#front" x="1" y="0"/>
+    </g>
+  </defs>
+
+  <rect width="1200" height="1110" fill="#fff"/>
+  <text x="20" y="32" font-size="20" class="t h">LumenStack module: physical layout (1U cassette, 80 × 42 × 110 mm)</text>
+  <text x="20" y="52" class="ts">Scale: module views 4 px = 1 mm · frame view 2 px = 1 mm · 3D-printed PETG, front/rear panels are separate prints that slide into grooves</text>
+
+  <!-- ================= FRONT ================= -->
+  <text x="60" y="96" class="t h">FRONT (operator side)</text>
+  <use xlink:href="#front" transform="translate(60,110) scale(4)"/>
+  <line class="dim" x1="60" y1="292" x2="380" y2="292"/><line class="dim" x1="60" y1="286" x2="60" y2="298"/><line class="dim" x1="380" y1="286" x2="380" y2="298"/>
+  <text x="220" y="310" class="dimt" text-anchor="middle">80 mm</text>
+  <line class="dim" x1="392" y1="110" x2="392" y2="278"/><line class="dim" x1="386" y1="110" x2="398" y2="110"/><line class="dim" x1="386" y1="278" x2="398" y2="278"/>
+  <text x="400" y="198" class="dimt">42</text>
+
+  <!-- ================= REAR ================= -->
+  <text x="480" y="96" class="t h">REAR (seen from behind)</text>
+  <use xlink:href="#rear" transform="translate(480,110) scale(4)"/>
+  <text x="480" y="300" class="ts">◎ locking DC jack (standalone) · TERM = 120 Ω on/off</text>
+  <text x="480" y="315" class="ts">● brass pads +/− (M3 screws): frame pogo pins press on them</text>
+
+  <!-- side legend for front -->
+  <g class="ts" transform="translate(50,0)">
+    <text x="840" y="120" class="t h" font-size="13">Front panel: hole positions (x, z) mm</text>
+    <text x="840" y="142">XLR IN male NC3MD-L-1 ·· Ø24 cut-out @ (16, 21)</text>
+    <text x="840" y="158">XLR OUT female NC3FD-L-1 · Ø24 @ (45, 21)</text>
+    <text x="840" y="174">   M3 screws on the diagonal, 19 × 24 mm</text>
+    <text x="840" y="190">Antenna RP-SMA bulkhead ·· Ø6.6 @ (69, 34)</text>
+    <text x="840" y="206">STA LED amber 3 mm ······· Ø4 clip @ (64, 24)</text>
+    <text x="840" y="222">DMX LED green 3 mm ········ Ø4 clip @ (74, 24)</text>
+    <text x="840" y="238">LINK button 7 mm N.O. ······ Ø7.2 @ (69, 10)</text>
+    <text x="840" y="262" class="t h" font-size="13">Rear panel</text>
+    <text x="840" y="284">DC jack Ø8.2 @ (20, 26) · TERM Ø6.2 @ (40, 26)</text>
+    <text x="840" y="300">Pads + @ (30, 8) · − @ (50, 8), M3 brass</text>
+    <text x="840" y="316">(module coords, i.e. as seen from the FRONT)</text>
+  </g>
+
+  <!-- ================= TOP VIEW ================= -->
+  <text x="60" y="350" class="t h">TOP VIEW (lid removed): front at top</text>
+  <use xlink:href="#top" transform="translate(60,362) scale(4)"/>
+  <!-- wiring overlays in px (60 + 4x, 362 + 4y) -->
+  <!-- header (40,34) → XLR IN rear (16,24.5) and XLR OUT rear (45,24.5): twisted DMX pair -->
+  <path class="wire-b" d="M 220 498 C 200 470, 140 470, 124 460"/>
+  <path class="wire-b" d="M 220 498 C 230 480, 240 470, 240 460"/>
+  <!-- header → perfboard VIN/GND -->
+  <path class="wire-r" d="M 230 500 C 300 520, 320 560, 322 610"/>
+  <!-- header → LEDs/button (front right) -->
+  <path class="wire-k" d="M 236 492 C 280 470, 320 430, 326 406"/>
+  <!-- perfboard → DC jack, pads -->
+  <path class="wire-r" d="M 322 730 C 300 760, 200 760, 140 734"/>
+  <path class="wire-r" d="M 322 730 C 300 780, 250 780, 182 766"/>
+  <!-- U.FL → RP-SMA pigtail -->
+  <path class="wire-a" d="M 210 700 C 300 690, 290 520, 336 424"/>
+
+  <!-- dimension depth -->
+  <line class="dim" x1="44" y1="362" x2="44" y2="802"/><line class="dim" x1="38" y1="362" x2="50" y2="362"/><line class="dim" x1="38" y1="802" x2="50" y2="802"/>
+  <text x="40" y="586" class="dimt" text-anchor="end" transform="rotate(-90 40 586)">110 mm</text>
+
+  <!-- callouts -->
+  <g>
+    <circle class="callout" cx="124" cy="404" r="9"/><text class="cn" x="124" y="408">1</text>
+    <circle class="callout" cx="240" cy="404" r="9"/><text class="cn" x="240" y="408">2</text>
+    <circle class="callout" cx="340" cy="398" r="9"/><text class="cn" x="340" y="402">3</text>
+    <circle class="callout" cx="200" cy="532" r="9"/><text class="cn" x="200" y="536">4</text>
+    <circle class="callout" cx="220" cy="588" r="9"/><text class="cn" x="220" y="592">5</text>
+    <circle class="callout" cx="342" cy="650" r="9"/><text class="cn" x="342" y="654">6</text>
+    <circle class="callout" cx="140" cy="776" r="9"/><text class="cn" x="140" y="780">7</text>
+    <circle class="callout" cx="218" cy="760" r="9"/><text class="cn" x="218" y="764">8</text>
+    <circle class="callout" cx="252" cy="790" r="9"/><text class="cn" x="252" y="794">9</text>
+    <circle class="callout" cx="370" cy="526" r="9"/><text class="cn" x="370" y="530">10</text>
+  </g>
+  <g class="ts" font-size="12">
+    <text x="440" y="372" class="t h" font-size="13">Inside the module</text>
+    <text x="440" y="396">1  XLR IN body (~20 mm deep behind the panel), solder cups face the card</text>
+    <text x="440" y="416">2  XLR OUT body: DMX pair from the card header splits to IN and OUT (blue)</text>
+    <text x="440" y="436">3  RP-SMA bulkhead + STA/DMX LEDs + LINK button (thin black wires, dashed)</text>
+    <text x="440" y="456">4  2×6 Dupont housing on the card header (pins point UP, card mounted inverted)</text>
+    <text x="440" y="476">5  Lumen Card 65 × 25 mm, components facing down, on 2× M2.5 standoffs (8 mm)</text>
+    <text x="440" y="492">    at the antenna end + a printed pad under the header end; U.FL faces down,</text>
+    <text x="440" y="508">    so plug in the pigtail before mounting (purple)</text>
+    <text x="440" y="528">6  Perfboard 30 × 20 mm on rails: D1, D2, F1, D3, C2 (power section)</text>
+    <text x="440" y="548">7  Locking DC jack, ~17 mm deep body</text>
+    <text x="440" y="568">8  TERM toggle switch with R3 120 Ω soldered directly on its lugs</text>
+    <text x="440" y="588">9  Brass M3 screws as rear contact pads + ring lugs inside</text>
+    <text x="440" y="608">10 Lid bosses with M3 heat-set inserts (4×), clear of the XLR bodies</text>
+    <text x="440" y="640" class="t h" font-size="13">Heights</text>
+    <text x="440" y="660">Floor 2.5 · inside height 37.5 · lid 2 · card at z = 10.5 (standoff 8 mm)</text>
+    <text x="440" y="676">Dupont housing (14 mm) + wire bend stays below z ≈ 36 → clears the lid</text>
+    <text x="440" y="708" class="t h" font-size="13">Underside</text>
+    <text x="440" y="728">Latch notch 12 × 4 × 1.2 mm near the front (frame snap tongue)</text>
+    <text x="440" y="744">4 recesses Ø10.5 for stick-on rubber feet (standalone use)</text>
+  </g>
+
+  <!-- ================= 19" 1U FRAME ================= -->
+  <text x="20" y="850" class="t h">19" 1U CASSETTE FRAME: front view, 5 slots @ 82 mm (2 px = 1 mm)</text>
+  <!-- frame origin x = 117.4 (ears span 482.6 mm = 965.2 px, starting at 117.4 → ends 1082.6) -->
+  <g transform="translate(117.4,870) scale(2)">
+    <!-- ears -->
+    <rect x="0" y="0" width="33.3" height="44.45" fill="#555" stroke="#111" stroke-width="0.5"/>
+    <rect x="449.3" y="0" width="33.3" height="44.45" fill="#555" stroke="#111" stroke-width="0.5"/>
+    <rect x="3.5" y="3.1" width="10" height="6.5" rx="3.25" fill="#fff"/><rect x="3.5" y="34.85" width="10" height="6.5" rx="3.25" fill="#fff"/>
+    <rect x="469.1" y="3.1" width="10" height="6.5" rx="3.25" fill="#fff"/><rect x="469.1" y="34.85" width="10" height="6.5" rx="3.25" fill="#fff"/>
+    <!-- frame body: walls 3 mm + base 1.6 -->
+    <rect x="33.3" y="0.85" width="416" height="43.6" fill="#666" stroke="#111" stroke-width="0.5"/>
+    <!-- modules: x = 33.3 + 3 + i*82 + 1 -->
+    <use xlink:href="#front" x="37.3" y="0.85"/>
+    <use xlink:href="#front" x="119.3" y="0.85"/>
+    <use xlink:href="#front" x="201.3" y="0.85"/>
+    <use xlink:href="#front" x="283.3" y="0.85"/>
+    <use xlink:href="#front" x="365.3" y="0.85"/>
+    <!-- print split lines -->
+    <line x1="200.3" y1="-3" x2="200.3" y2="48" stroke="#c0392b" stroke-width="0.6" stroke-dasharray="2 1.5"/>
+    <line x1="282.3" y1="-3" x2="282.3" y2="48" stroke="#c0392b" stroke-width="0.6" stroke-dasharray="2 1.5"/>
+  </g>
+  <line class="dim" x1="117.4" y1="980" x2="1082.6" y2="980"/><line class="dim" x1="117.4" y1="974" x2="117.4" y2="986"/><line class="dim" x1="1082.6" y1="974" x2="1082.6" y2="986"/>
+  <text x="600" y="998" class="dimt" text-anchor="middle">482.6 mm (19"), rack holes 465.1 mm apart</text>
+  <text x="1090" y="916" class="ts">1U = 44.45</text>
+  <g class="ts" font-size="12">
+    <text x="20" y="1026">• Printed as 3 segments (2 + 1 + 2 slots, ≤ ~200 mm each), joined with dovetail keys + glue at the red lines. Frame depth ≈ 143 mm.</text>
+    <text x="20" y="1044">• Behind each slot: pogo bar with 2 spring pins (+/−) → 500 mA PTC per slot → bus wire → ONE locking DC jack in the rear wall (9 V USB-C PD, ≥ 18 W brick).</text>
+    <text x="20" y="1062">• Modules slide in on guide ridges, a printed tongue in the frame base snaps into the module's floor notch. Press the tongue tab down to release.</text>
+    <text x="20" y="1080">• The rear-wall windows keep each module's own DC jack + TERM switch reachable. Desk frame = the same slot geometry, 2–3 slots, feet instead of ears.</text>
+  </g>
+</svg>
