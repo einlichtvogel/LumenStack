@@ -1,4 +1,4 @@
-// LumenStack – cassette frame (19" 1U rack or desk frame)
+not locki// LumenStack – cassette frame (19" 1U rack or desk frame)
 //   openscad -D 'part="seg1"' -o frame_seg1.stl lumenstack_frame.scad
 //   part = "rack" (whole, for preview) | "seg1" | "seg2" | "seg3" | "desk" | "assembly"
 // A 19" frame (~483 mm) does not fit common print beds, so "rack" is split into
@@ -32,9 +32,9 @@ module slot_features(i) {
     for (p = [pad_pos_c, pad_neg_c])
         translate([mx(i, p[0]), bar_y0 - 0.01, mz(p[1])])
             rotate([-90, 0, 0]) cylinder(d = pogo_d, h = pogo_bar_t + 0.02);
-    // rear wall window: reach the module's own DC jack + TERM switch
-    translate([mx(i, 8), rear_y0 - 0.01, mz(14)])
-        cube([44, rear_wall_t + 0.02, 24]);
+    // rear wall window: reach the module's own USB-C input + TERM switch
+    translate([mx(i, 6), rear_y0 - 0.01, mz(14)])
+        cube([52, rear_wall_t + 0.02, 24]);
     // latch tongue: two slits, free at the front edge, hinged at y = 22
     for (x = [mx(i, notch_x[0]) - 1, mx(i, notch_x[1])])
         translate([x, -tab_front - 0.01, -0.01])
@@ -83,14 +83,18 @@ module frame_body(n, ears = false, ear_total = 0, feet = false) {
                         cube([6, 25, frame_h]);
                 }
             }
+            // pedestal for the frame's PD trigger board, in the wiring channel
+            translate([mx(0, frame_usbc_c[0]) - pd_board[0] / 2 - 1, rear_y0 - pd_board[1] + 1, 0])
+                cube([pd_board[0] + 2, pd_board[1] - 1, mz(frame_usbc_c[1]) - pd_rx_h]);
             if (feet)
                 for (x = [10, outer_w(n) - 10], y = [10, frame_d - 10])
                     translate([x, y, -3]) cylinder(d = 10, h = 3.01);
         }
         for (i = [0 : n - 1]) slot_features(i);
-        // frame power input jack in the rear wall, slot 0
-        translate([mx(0, frame_dc_c[0]), rear_y0 - 0.01, mz(frame_dc_c[1])])
-            rotate([-90, 0, 0]) cylinder(d = dc_d, h = rear_wall_t + 0.02);
+        // frame USB-C power input in the rear wall, slot 0 (same cut-out as a module)
+        translate([0, rear_y0 + rear_wall_t + 0.01, 0]) rotate([90, 0, 0])
+            linear_extrude(rear_wall_t + 0.02)
+                usbc_cutout([mx(0, frame_usbc_c[0]), mz(frame_usbc_c[1])]);
         // rack ear slots
         if (ears)
             for (s = [-1, 1], z = rack_hole_z)

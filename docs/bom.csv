@@ -2,7 +2,8 @@ section,ref,part,example / spec,qty per module,qty for 5-slot frame,notes
 module,U1,Lumen Card,Radical Wireless LUMEN CARD (TiMoTwo FX),1,,PCB rev v1.0.1
 module,J2,XLR 3-pin male panel (DMX IN),Neutrik NC3MD-L-1,1,,D-size; 2x M3x8 + nuts
 module,J3,XLR 3-pin female panel (DMX OUT/THRU),Neutrik NC3FD-L-1,1,,D-size; 2x M3x8 + nuts
-module,J1,Locking DC jack 5.5/2.1 panel,Switchcraft 712A or Kycon KLDX-0202 series,1,,check panel hole (param dc_d = 8.2 mm)
+module,J1+U2,USB-C PD trigger board with receptacle,CH224K or IP2721 module ~10 x 22 mm set to 9 V,1,,receptacle pushed through rear panel slot; measure board (pd_board / pd_rx_h)
+module,HW5,M2 heat-set insert,M2 x 3 x 3.2,2,,USB-C screw-lock inserts at 15 mm pitch
 module,S1,Momentary push button N.O. 7 mm,e.g. PBS-110 / R13-507,1,,LINK
 module,S2,Mini toggle SPST 6 mm (optional),e.g. MTS-101,1,,TERM
 module,R1 R2,Resistor 330 Ohm 1/4 W,,2,,LED series resistors
@@ -24,11 +25,12 @@ module,HW3,M3 x 6 countersunk screw,,4,,lid
 module,HW4,Rubber feet stick-on 10 mm,,4,,standalone only
 module,W1,Wire 24 AWG twisted pair + 0.25 mm2 hook-up,,~0.5 m,,DMX twisted; power 0.25 mm2
 module,PRINT,Printed parts: tray + lid + front panel + rear panel,PETG,1 set,,cad/lumenstack_module.scad
-power,PSU1,USB-C PD trigger cable 9 V to 5.5/2.1,refit with a LOCKING plug (Switchcraft 761K / Kycon KLDHT),1,1,one per standalone module; one per frame
+power,PSU1,USB-C cable (C to C),any; for locking: dual-screw USB-C locking cable (USB-IF Type-C Locking spec / 15 mm),1,1,one per standalone module; one per frame
 power,PSU2,USB-C PD power brick >= 18 W,must support 9 V PD,1,1,
 frame,FP1,Pogo pin + receptacle,P75-E2 + R75-2W (or Mill-Max 0906 spring pin),,10,2 per slot
 frame,FF1,PTC fuse 500 mA,MF-R050,,5,1 per slot
-frame,FJ1,Locking DC jack 5.5/2.1 panel,same as J1,,1,frame power input
+frame,FJ1,USB-C PD trigger board with receptacle,same as J1+U2 (9 V),,1,frame power input
+frame,FH2,M2 heat-set insert,M2 x 3 x 3.2,,2,frame USB-C screw-lock inserts
 frame,FW1,Wire 0.5 mm2 red/black,,,~1 m,bus behind the pogo bar
 frame,FH1,M6 rack screws + cage nuts,,,4,19" mounting
 frame,FPRINT,Printed parts: 3 frame segments (or 1 desk frame),PETG,,1 set,cad/lumenstack_frame.scad; glue the dovetails

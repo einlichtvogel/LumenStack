@@ -35,7 +35,7 @@
 
   <rect width="1200" height="820" fill="#fff"/>
   <text x="20" y="32" font-size="20" class="t h">LumenStack module: wiring diagram (one module, hand-wired)</text>
-  <text x="20" y="52" class="ts">Lumen Card PCB v1.0.1 · DMX IN/OUT in parallel · 3-pin XLR · power from locking DC jack OR rear frame contacts (diode-OR)</text>
+  <text x="20" y="52" class="ts">Lumen Card PCB v1.0.1 · DMX IN/OUT in parallel · 3-pin XLR · power from USB-C (PD trigger 9 V) OR rear frame contacts (diode-OR)</text>
 
   <!-- ================= LUMEN CARD ================= -->
   <rect class="box" x="470" y="110" width="200" height="470" rx="6"/>
@@ -68,11 +68,11 @@
   <rect class="dash" x="145" y="214" width="285" height="112"/>
   <text x="150" y="208" class="ts">perfboard 30×20 mm, rear of module</text>
 
-  <rect class="box" x="30" y="232" width="90" height="62"/>
-  <text x="75" y="256" text-anchor="middle" class="t h">J1</text>
-  <text x="75" y="272" text-anchor="middle" class="ts">locking DC</text>
-  <text x="75" y="286" text-anchor="middle" class="ts">5.5/2.1, tip +</text>
-  <text x="30" y="226" class="ts">9 V from USB-C PD trigger cable</text>
+  <rect class="box" x="18" y="232" width="102" height="62"/>
+  <text x="69" y="256" text-anchor="middle" class="t h">J1 + U2</text>
+  <text x="69" y="272" text-anchor="middle" class="ts">USB-C, M2 lock</text>
+  <text x="69" y="286" text-anchor="middle" class="ts">PD trigger 9 V</text>
+  <text x="18" y="226" class="ts">from USB-C brick ≥ 18 W</text>
   <line class="wr" x1="120" y1="258" x2="160" y2="258"/>
   <use xlink:href="#diode" x="160" y="258"/>
   <text x="165" y="244" class="ts">D1 SS14</text>
@@ -81,10 +81,10 @@
   <line class="wg" x1="120" y1="282" x2="138" y2="282"/>
   <use xlink:href="#gnd" x="138" y="282"/>
 
-  <rect class="box" x="30" y="332" width="90" height="56"/>
-  <text x="75" y="352" text-anchor="middle" class="t h">P1 / P2</text>
-  <text x="75" y="368" text-anchor="middle" class="ts">rear brass pads</text>
-  <text x="75" y="381" text-anchor="middle" class="ts">(frame pogo pins)</text>
+  <rect class="box" x="18" y="332" width="102" height="56"/>
+  <text x="69" y="352" text-anchor="middle" class="t h">P1 / P2</text>
+  <text x="69" y="368" text-anchor="middle" class="ts">rear brass pads</text>
+  <text x="69" y="381" text-anchor="middle" class="ts">(frame pogo pins)</text>
   <line class="wr" x1="120" y1="345" x2="160" y2="345"/>
   <text x="124" y="341" class="ts">+</text>
   <use xlink:href="#diode" x="160" y="345"/>
@@ -201,6 +201,6 @@
     <text x="34" y="740">• LED outputs are 3.3 V, max 5 mA: 330 Ω gives ≈ 3.9 mA with green/amber LEDs. Blue or white LEDs (Vf ≈ 3 V) would be too dim without a transistor driver.</text>
     <text x="34" y="758">• IN and OUT are simply in parallel. TX mode: the console goes into IN, and OUT is a thru. RX mode: the card DRIVES both XLRs, so never connect a console then.</text>
     <text x="34" y="776">• Card pins 1/3/5/7/9 (radio level, 3.3 V outputs) stay unconnected, reserved for an LED-bar add-on. Use twisted pairs for DMX and keep runs inside the module short.</text>
-    <text x="34" y="794">• With 9 V in, VIN ≈ 8.6 V after the Schottky diode (card accepts 5–36 V; the TVS limits it to 24 V max). Reverse polarity on J1 or the pads is blocked by D1/D2.</text>
+    <text x="34" y="794">• With 9 V in, VIN ≈ 8.6 V after the Schottky diode (card: 5–36 V). Use a PD brick: without PD the trigger gives 5 V, which drops to 4.7 V, below the card's minimum.</text>
   </g>
 </svg>

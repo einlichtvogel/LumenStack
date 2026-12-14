@@ -1,4 +1,4 @@
-// LumenStack – shared parameters (all mm)
+// LumenStack – shared parameters and helpers (all mm)
 // Module = 1U cassette. Origin: front-left-bottom outer corner.
 // x = width (left→right seen from the front), y = depth (front→rear), z = height.
 // !! Connector cut-outs are taken from typical datasheet values – verify
@@ -39,9 +39,20 @@ btn_c      = [69, 10];      // 7 mm momentary push button
 btn_d      = 7.2;
 
 // ---------- rear panel layout ----------
-dc_c       = [20, 26];      // locking 5.5/2.1 DC jack
-dc_d       = 8.2;           // panel hole – Switchcraft 712A / Kycon KLDX: CHECK
-term_c     = [40, 26];      // mini toggle (SPST) for 120 Ω termination
+// USB-C power input: a 9 V PD trigger board (CH224K / IP2721 type) sits behind
+// the panel with its receptacle pushed through the cut-out, face flush with the
+// outside. Two M2 heat-set inserts at 15 mm pitch match the USB-IF "Type-C
+// Locking Connector" dual-screw cables; a plain USB-C cable works unlocked.
+usbc_c        = [20, 24];      // receptacle centre
+usbc_hole     = [9.4, 3.8];    // receptacle shell 8.94 × 3.26 + clearance
+usbc_screw_sp = 15;            // dual-screw pitch (USB-IF locking spec)
+usbc_insert_d = 3.2;           // M2 heat-set insert hole (check your insert)
+usbc_boss_d   = 6.5;           // optional boss on the inside of the panel …
+usbc_boss_h   = 0;             // … off: M2 x 3 inserts fit the 3 mm panel, and
+                               // bosses would hit the 10.5 mm wide PD board
+pd_board      = [10.5, 22];    // trigger board width × length (measure yours)
+pd_rx_h       = 3.2;           // receptacle centre above board underside
+term_c     = [50, 26];      // mini toggle (SPST) for 120 Ω termination
 term_d     = 6.2;
 pad_pos_c  = [30, 8];       // rear brass contact (+)
 pad_neg_c  = [50, 8];       // rear brass contact (−)
@@ -83,8 +94,15 @@ pogo_bar_h   = 14;          // bar top (above frame base)
 pogo_d       = 1.7;         // receptacle hole (e.g. P75/R75 or Mill-Max 0906)
 channel_d    = 20;          // wiring channel behind pogo bar
 rear_wall_t  = 3;
-frame_dc_c   = [66, 26];    // frame power jack, in slot 1's x/z
+frame_usbc_c = [66, 26];    // frame USB-C power input, in slot 0's x/z
 rack_ear_w   = 482.6;       // 19" overall
 rack_hole_sp = 465.1;
 rack_slot    = [10, 6.5];
 rack_hole_z  = [6.35, 44.45 - 6.35];
+
+// ---------- shared 2D helpers ----------
+// USB-C receptacle opening + M2 lock-screw insert holes (x/z panel coordinates)
+module usbc_cutout(c) {
+    translate(c) offset(r = 1) offset(delta = -1) square(usbc_hole, center = true);
+    for (s = [-1, 1]) translate([c[0] + s * usbc_screw_sp / 2, c[1]]) circle(d = usbc_insert_d);
+}
